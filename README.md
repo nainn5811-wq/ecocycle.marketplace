@@ -1,2 +1,0 @@
-# ecocycle.marketplace
-EcoCycle Marketplace
