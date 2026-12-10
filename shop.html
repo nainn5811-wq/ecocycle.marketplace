@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop | EcoCycle Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="shop">
+  <!-- 1. ANNOUNCEMENT BAR -->
+  <div class="announcement-bar" role="region" aria-label="Promotions">
+    <div class="container announcement-inner">
+      <button type="button" class="announcement-arrow" id="prevAnnouncement" aria-label="Previous announcement">
+        <i data-lucide="chevron-left"></i>
+      </button>
+      <p class="announcement-text" id="announcementText">
+        <i data-lucide="leaf" class="icon-leaf"></i>
+        <span>Free shipping for orders above RM100!</span>
+      </p>
+      <button type="button" class="announcement-arrow" id="nextAnnouncement" aria-label="Next announcement">
+        <i data-lucide="chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo" aria-label="EcoCycle Marketplace Home">
+        <svg class="recycle-svg" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+          <path d="M27.6 9.3l-5.7 9.9-4.5-2.6L26.2 3c2.4-3.7 7.8-3.7 10.2 0l5.6 9.6 3.9-2.3-4.3 12.6-13.2-1.8 3.9-2.2-4.7-9.6zM56.7 38.7l-5.7-9.8 4.5-2.6 8.5 14.7c2.1 3.9-.6 8.6-5.1 8.6H47.8v4.5L39 44.3l8.8-9.8v4.5h8.9v-.3zM14.8 49H9.5c-4.5 0-7.2-4.7-5.1-8.6l5.4-9.3-3.9-2.2 13.2-1.8 4.3 12.6-3.9-2.3-4.7 8.1v3.5h11.3v9.7H14.8V49z" />
+        </svg>
+        <span class="brand-text">EcoCycle<br />Marketplace</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link active" aria-current="page">Shop</a>
+        <a href="sell.html" class="nav-link">Sell</a>
+        <a href="donate.html" class="nav-link">Donate</a>
+      </nav>
+
+      <div class="nav-actions">
+        <form class="search-box" id="navSearchForm" role="search">
+          <i data-lucide="search" class="search-icon"></i>
+          <input
+            type="search"
+            id="navSearchInput"
+            placeholder="Search products..."
+            aria-label="Search products"
+          />
+        </form>
+
+        <a href="sell.html" class="icon-btn" aria-label="User Account / Seller Dashboard" title="My Account">
+          <i data-lucide="user"></i>
+        </a>
+
+        <button type="button" class="icon-btn cart-btn" id="openCartBtn" aria-label="Open Shopping Cart">
+          <i data-lucide="shopping-cart"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Toggle Menu"
+          aria-controls="navLinks"
+          aria-expanded="false"
+        >
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shop-main">
+    <div class="container">
+      <!-- BREADCRUMB -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">&gt;</span>
+        <span>Shop</span>
+      </nav>
+
+      <!-- HORIZONTAL FILTERS CARD (Matches Figma Screenshot) -->
+      <section class="filters-box" aria-label="Product Filters">
+        <div class="filters-top-bar">
+          <h1 class="filters-heading">Filters</h1>
+          <button type="button" class="clear-all-btn" id="clearAllFiltersBtn">Clear all</button>
+        </div>
+
+        <div class="filters-columns">
+          <!-- Column 1: Category (2 sub-columns) -->
+          <div class="filter-col">
+            <h2 class="filter-col-title">Category</h2>
+            <div class="category-checkbox-grid">
+              <div class="filter-bullet-list">
+                <label class="filter-check-item">
+                  <span class="bullet-dot" aria-hidden="true">•</span>
+                  <input type="checkbox" name="category" value="Clothing" />
+                  <span>Clothing</span>
+                </label>
+                <label class="filter-check-item">
+                  <span class="bullet-dot" aria-hidden="true">•</span>
+                  <input type="checkbox" name="category" value="Electronics" />
+                  <span>Electronics</span>
+                </label>
+                <label class="filter-check-item">
+                  <span class="bullet-dot" aria-hidden="true">•</span>
+                  <input type="checkbox" name="category" value="Books" />
+                  <span>Books</span>
+                </label>
+              </div>
+
+              <div class="filter-bullet-list">
+                <label class="filter-check-item">
+                  <span class="bullet-dot" aria-hidden="true">•</span>
+                  <input type="checkbox" name="category" value="Accessories" />
+                  <span>Accessories</span>
+                </label>
+                <label class="filter-check-item">
+                  <span class="bullet-dot" aria-hidden="true">•</span>
+                  <input type="checkbox" name="category" value="Furniture" />
+                  <span>Furniture</span>
+                </label>
+                <label class="filter-check-item">
+                  <span class="bullet-dot" aria-hidden="true">•</span>
+                  <input type="checkbox" name="category" value="Others" />
+                  <span>Others</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Price Range -->
+          <div class="filter-col">
+            <h2 class="filter-col-title">Price Range</h2>
+            <div class="price-range-row">
+              <span class="bullet-dot" aria-hidden="true">•</span>
+              <label class="sr-only" for="minPriceInput">RM Minimum</label>
+              <input
+                type="number"
+                id="minPriceInput"
+                class="price-inline-input"
+                placeholder="RM Minimum"
+                min="0"
+                step="1"
+              />
+              <span class="price-dash">-</span>
+              <label class="sr-only" for="maxPriceInput">RM Maximum</label>
+              <input
+                type="number"
+                id="maxPriceInput"
+                class="price-inline-input"
+                placeholder="RM Maximum"
+                min="0"
+                step="1"
+              />
+            </div>
+          </div>
+
+          <!-- Column 3: Ratings (2 sub-columns) -->
+          <div class="filter-col">
+            <h2 class="filter-col-title">Ratings</h2>
+            <div class="ratings-checkbox-grid">
+              <div class="filter-bullet-list">
+                <label class="filter-check-item">
+                  <span class="bullet-dot" aria-hidden="true">•</span>
+                  <input type="checkbox" name="ratingStar" value="5" />
+                  <span class="star-outline-group" aria-label="5 stars">☆☆☆☆☆</span>
+                </label>
+                <label class="filter-check-item">
+                  <span class="bullet-dot" aria-hidden="true">•</span>
+                  <input type="checkbox" name="ratingStar" value="4" />
+                  <span class="star-outline-group" aria-label="4 stars">☆☆☆☆</span>
+                </label>
+                <label class="filter-check-item">
+                  <span class="bullet-dot" aria-hidden="true">•</span>
+                  <input type="checkbox" name="ratingStar" value="3" />
+                  <span class="star-outline-group" aria-label="3 stars">☆☆☆</span>
+                </label>
+              </div>
+
+              <div class="filter-bullet-list">
+                <label class="filter-check-item">
+                  <span class="bullet-dot" aria-hidden="true">•</span>
+                  <input type="checkbox" name="ratingStar" value="2" />
+                  <span class="star-outline-group" aria-label="2 stars">☆☆</span>
+                </label>
+                <label class="filter-check-item">
+                  <span class="bullet-dot" aria-hidden="true">•</span>
+                  <input type="checkbox" name="ratingStar" value="1" />
+                  <span class="star-outline-group" aria-label="1 star">☆</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT LISTINGS SECTION -->
+      <section class="listings-section" aria-labelledby="listingsHeading">
+        <div class="listings-header">
+          <h2 id="listingsHeading">Product Listings</h2>
+          <button type="button" class="load-more-link" id="loadMoreBtn">Load More</button>
+        </div>
+
+        <div class="product-grid" id="shopProductGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="brand-logo footer-logo" aria-label="EcoCycle Marketplace Home">
+        <svg class="recycle-svg" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+          <path d="M27.6 9.3l-5.7 9.9-4.5-2.6L26.2 3c2.4-3.7 7.8-3.7 10.2 0l5.6 9.6 3.9-2.3-4.3 12.6-13.2-1.8 3.9-2.2-4.7-9.6zM56.7 38.7l-5.7-9.8 4.5-2.6 8.5 14.7c2.1 3.9-.6 8.6-5.1 8.6H47.8v4.5L39 44.3l8.8-9.8v4.5h8.9v-.3zM14.8 49H9.5c-4.5 0-7.2-4.7-5.1-8.6l5.4-9.3-3.9-2.2 13.2-1.8 4.3 12.6-3.9-2.3-4.7 8.1v3.5h11.3v9.7H14.8V49z" />
+        </svg>
+        <span class="brand-text">EcoCycle<br />Marketplace</span>
+      </a>
+
+      <span class="footer-divider" aria-hidden="true"></span>
+
+      <nav class="footer-links" aria-label="Footer Links">
+        <a href="donate.html#about">About Us</a>
+        <a href="donate.html#contact">Contact</a>
+        <a href="donate.html#faq">FAQ</a>
+        <a href="donate.html#privacy">Privacy Policy</a>
+      </nav>
+
+      <span class="footer-divider" aria-hidden="true"></span>
+
+      <div class="social-links" aria-label="Social Media">
+        <a href="#instagram" class="social-circle" aria-label="Instagram">
+          <i data-lucide="instagram"></i>
+        </a>
+        <a href="#tiktok" class="social-circle" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+          </svg>
+        </a>
+        <a href="#youtube" class="social-circle" aria-label="YouTube">
+          <i data-lucide="youtube"></i>
+        </a>
+        <a href="#facebook" class="social-circle" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-IN CART DRAWER -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart" hidden>
+    <div class="cart-header">
+      <h3>Your Eco Cart</h3>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Close Cart">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div class="shipping-progress-box">
+      <p id="shippingProgressText">Add <strong>RM100.00</strong> more for FREE shipping!</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="shippingProgressBar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="cart-items" id="cartItemsList"></div>
+
+    <div class="cart-footer">
+      <div class="cart-co2-summary">
+        <i data-lucide="leaf"></i>
+        <span>Total Impact: <strong id="cartTotalCo2">0.0 kg</strong> CO2 Saved</span>
+      </div>
+      <div class="cart-subtotal-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">RM0.00</strong>
+      </div>
+      <button type="button" class="btn btn-black btn-full" id="checkoutBtn">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
