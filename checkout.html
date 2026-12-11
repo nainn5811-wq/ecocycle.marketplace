@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoCycle Marketplace - Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="ecocycle-nav-footer.js" defer></script>
+  <style>
+    :root {
+      --green-dark: #1f330a;
+      --green-darker: #142206;
+      --green-card: #647352;
+      --green-accent: #8ba36e;
+      --green-soft: #eef3e8;
+      --surface-gray: #e4e6e3;
+      --surface-hover: #d8dcd6;
+      --text-dark: #141c0d;
+      --text-muted: #525c48;
+      --white: #ffffff;
+      --border-light: #e2e5df;
+      --border-panel: #cfd4cb;
+      --error-red: #b42318;
+      --error-bg: #fef3f2;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .announcement-bar {
+      background-color: var(--green-dark);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 2rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .announcement-arrow {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0 6px;
+      opacity: 0.85;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .announcement-arrow:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .announcement-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1.1rem 3rem;
+      border-bottom: 1px solid var(--border-light);
+      background-color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+      flex-shrink: 0;
+    }
+
+    .logo-badge {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, var(--green-dark), #355414);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(31, 51, 10, 0.16);
+    }
+
+    .logo-badge svg {
+      width: 26px;
+      height: 26px;
+      fill: var(--white);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text .name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .brand-text .sub {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .nav-links a.active {
+      background-color: var(--green-dark);
+      color: var(--white);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--surface-gray);
+      border-radius: 999px;
+      padding: 0.55rem 1.1rem;
+      width: 240px;
+      border: 1.5px solid transparent;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .search-box:focus-within {
+      background-color: var(--white);
+      border-color: var(--green-dark);
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.86rem;
+      color: var(--text-dark);
+      width: 100%;
+    }
+
+    .icon-btn {
+      position: relative;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 50%;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background-color: var(--green-dark);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 2.5rem 3.5rem;
+      flex: 1;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb a {
+      text-decoration: none;
+      color: var(--green-dark);
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb .current {
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .page-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 1.35rem;
+    }
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .checkout-card {
+      border: 1.5px solid var(--border-panel);
+      border-radius: 16px;
+      padding: 1.75rem 1.85rem;
+      background-color: var(--white);
+      box-shadow: 0 8px 24px rgba(31, 51, 10, 0.05);
+    }
+
+    .card-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .req-star {
+      color: var(--error-red);
+      font-weight: 800;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--border-panel);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      background-color: var(--white);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--green-dark);
+      box-shadow: 0 0 0 3px rgba(31, 51, 10, 0.1);
+    }
+
+    .form-control.invalid {
+      border-color: var(--error-red);
+      background-color: var(--error-bg);
+    }
+
+    textarea.form-control {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .field-error {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--error-red);
+      min-height: 1rem;
+    }
+
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.25rem;
+    }
+
+    .payment-choice {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid var(--border-panel);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .payment-choice:hover {
+      border-color: var(--green-dark);
+      background-color: var(--green-soft);
+    }
+
+    .payment-choice input[type="radio"] {
+      accent-color: var(--green-dark);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .summary-box {
+      border: 1.5px solid var(--border-panel);
+      border-radius: 16px;
+      padding: 1.5rem 1.65rem;
+      background-color: var(--green-soft);
+      box-shadow: 0 8px 20px rgba(31, 51, 10, 0.05);
+    }
+
+    .summary-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #cdd8c0;
+    }
+
+    .summary-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    .summary-item-name {
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .summary-item-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .summary-item-price {
+      font-weight: 800;
+      color: var(--green-dark);
+      white-space: nowrap;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      padding-top: 0.7rem;
+      margin-top: 0.45rem;
+      border-top: 1px solid #cdd8c0;
+      margin-bottom: 1.25rem;
+    }
+
+    .place-order-btn {
+      width: 100%;
+      background-color: var(--green-dark);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 0.85rem 1.35rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 18px rgba(31, 51, 10, 0.2);
+    }
+
+    .place-order-btn:hover:not(:disabled) {
+      background-color: var(--green-card);
+      transform: translateY(-1px);
+    }
+
+    .place-order-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .order-success-card {
+      display: none;
+      border: 1.5px solid var(--green-card);
+      border-radius: 16px;
+      padding: 1.85rem 2rem;
+      background-color: var(--green-soft);
+      box-shadow: 0 10px 26px rgba(31, 51, 10, 0.08);
+    }
+
+    .order-success-card.active {
+      display: block;
+    }
+
+    .success-badge {
+      display: inline-block;
+      background-color: var(--green-dark);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .success-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 0.9rem;
+    }
+
+    .success-box {
+      background-color: var(--white);
+      border: 1px solid #d5dec9;
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .success-box p {
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      margin-bottom: 0.35rem;
+      line-height: 1.45;
+    }
+
+    .success-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .secondary-btn {
+      text-decoration: none;
+      background-color: var(--white);
+      color: var(--green-dark);
+      border: 1.5px solid var(--green-dark);
+      border-radius: 8px;
+      padding: 0.72rem 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .secondary-btn:hover {
+      background-color: var(--green-soft);
+    }
+
+    .footer {
+      background-color: var(--surface-gray);
+      border-top: 1px solid var(--border-light);
+      padding: 1.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-divider {
+      width: 1px;
+      height: 28px;
+      background-color: #b7bdb2;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--green-dark);
+      text-decoration: underline;
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .social-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--green-dark);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .social-circle:hover {
+      background-color: var(--green-card);
+      transform: translateY(-2px);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background-color: var(--green-dark);
+      color: var(--white);
+      padding: 0.8rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .checkout-layout {
+        grid-template-columns: 1fr;
+      }
+      .navbar {
+        flex-wrap: wrap;
+        padding: 1rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 1.25rem;
+      }
+      .checkout-card {
+        padding: 1.35rem;
+      }
+      .search-box {
+        width: 100%;
+      }
+      .footer-divider {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announcement-bar">
+    <button class="announcement-arrow" id="prevPromo" aria-label="Previous announcement">&lt;</button>
+    <div class="announcement-text" id="promoText">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+      </svg>
+      <span>Free shipping for orders above RM100!</span>
+    </div>
+    <button class="announcement-arrow" id="nextPromo" aria-label="Next announcement">&gt;</button>
+  </div>
+
+  <header class="navbar">
+    <a href="homepage.html" class="brand-logo">
+      <div class="logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M21.82 15.42L19.32 19.75C18.83 20.61 17.92 21.06 17 21H15V23L12.5 18.5L15 14V16H17.82L15.6 12.15L19.93 9.65L21.73 12.77C22.25 13.54 22.32 14.57 21.82 15.42M9.21 3.06H14.21C15.19 3.06 16.04 3.63 16.45 4.45L17.45 6.19L19.18 5.19L16.54 9.6L11.39 9.69L13.12 8.69L11.71 6.24L9.5 10.09L5.16 7.59L6.96 4.47C7.37 3.64 8.22 3.06 9.21 3.06M5.05 19.76L2.55 15.43C2.06 14.58 2.13 13.56 2.64 12.79L3.64 11.06L1.91 10.06L7.05 10.14L9.69 14.56L7.96 13.56L6.55 16H11V21H7.4C6.4 21.06 5.5 20.61 5.05 19.76Z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="name">EcoCycle</span>
+        <span class="sub">Marketplace</span>
+      </div>
+    </a>
+
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-links">
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="sell.html">Sell</a></li>
+        <li><a href="donate.html">Donate</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search products..." aria-label="Search products" />
+      </div>
+
+      <button class="icon-btn" id="profileBtn" aria-label="Account Profile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="cartBtn" aria-label="Shopping Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb" aria-label="Breadcrumb">
+      <a href="homepage.html">Home</a>
+      <span>&gt;</span>
+      <a href="cart.html">Cart</a>
+      <span>&gt;</span>
+      <span class="current">Checkout</span>
+    </div>
+
+    <h1 class="page-title">Checkout</h1>
+
+    <div class="checkout-layout" id="checkoutLayout">
+      <form id="checkoutForm" class="checkout-card" novalidate>
+        <h2 class="card-heading">Delivery &amp; Contact Details</h2>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="customerName" class="form-label">Full Name <span class="req-star">*</span></label>
+            <input type="text" id="customerName" name="customerName" class="form-control" placeholder="Enter your full name" required />
+            <span class="field-error" id="err-customerName"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone" class="form-label">Phone / Email <span class="req-star">*</span></label>
+            <input type="text" id="customerPhone" name="customerPhone" class="form-control" placeholder="e.g. 012-3456789 or name@example.com" required />
+            <span class="field-error" id="err-customerPhone"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="shippingAddress" class="form-label">Shipping Address <span class="req-star">*</span></label>
+          <textarea id="shippingAddress" name="shippingAddress" class="form-control" placeholder="Enter delivery address, unit/house number, street, postcode, and state" required></textarea>
+          <span class="field-error" id="err-shippingAddress"></span>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Payment Method <span class="req-star">*</span></span>
+          <div class="payment-options">
+            <label class="payment-choice">
+              <input type="radio" name="paymentMethod" value="FPX Online Banking" checked />
+              <span>FPX Online Banking</span>
+            </label>
+            <label class="payment-choice">
+              <input type="radio" name="paymentMethod" value="E-Wallet (Touch 'n Go / GrabPay)" />
+              <span>E-Wallet (Touch 'n Go / GrabPay)</span>
+            </label>
+            <label class="payment-choice">
+              <input type="radio" name="paymentMethod" value="Cash on Delivery" />
+              <span>Cash on Delivery</span>
+            </label>
+          </div>
+        </div>
+      </form>
+
+      <aside class="summary-box">
+        <h2 class="card-heading">Order Summary</h2>
+        <div class="summary-items" id="summaryItems"></div>
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span id="summarySubtotal">RM0.00</span>
+        </div>
+        <div class="summary-line">
+          <span>Shipping</span>
+          <span id="summaryShipping">RM0.00</span>
+        </div>
+        <div class="summary-total">
+          <span>Grand Total</span>
+          <span id="summaryTotal">RM0.00</span>
+        </div>
+        <button type="submit" form="checkoutForm" class="place-order-btn" id="placeOrderBtn">Place Order</button>
+      </aside>
+    </div>
+
+    <section class="order-success-card" id="orderSuccessCard" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <a href="homepage.html" class="brand-logo">
+      <div class="logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M21.82 15.42L19.32 19.75C18.83 20.61 17.92 21.06 17 21H15V23L12.5 18.5L15 14V16H17.82L15.6 12.15L19.93 9.65L21.73 12.77C22.25 13.54 22.32 14.57 21.82 15.42M9.21 3.06H14.21C15.19 3.06 16.04 3.63 16.45 4.45L17.45 6.19L19.18 5.19L16.54 9.6L11.39 9.69L13.12 8.69L11.71 6.24L9.5 10.09L5.16 7.59L6.96 4.47C7.37 3.64 8.22 3.06 9.21 3.06M5.05 19.76L2.55 15.43C2.06 14.58 2.13 13.56 2.64 12.79L3.64 11.06L1.91 10.06L7.05 10.14L9.69 14.56L7.96 13.56L6.55 16H11V21H7.4C6.4 21.06 5.5 20.61 5.05 19.76Z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="name">EcoCycle</span>
+        <span class="sub">Marketplace</span>
+      </div>
+    </a>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-links">
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="social-links">
+      <a href="about.html" class="social-circle" aria-label="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+
+      <a href="about.html" class="social-circle" aria-label="TikTok">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+        </svg>
+      </a>
+
+      <a href="about.html" class="social-circle" aria-label="YouTube">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/>
+        </svg>
+      </a>
+
+      <a href="about.html" class="social-circle" aria-label="Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const promos = [
+      "Free shipping for orders above RM100!",
+      "Save up to 50% on verified pre-loved essentials!",
+      "Every purchase helps reduce landfill waste."
+    ];
+    let promoIndex = 0;
+    const promoText = document.getElementById("promoText").querySelector("span");
+    const cartCountEl = document.getElementById("cartCount");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toastEl.classList.remove("show"), 2500);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setFieldError(id, msg) {
+      const el = document.getElementById(id);
+      const err = document.getElementById(`err-${id}`);
+      if (el) el.classList.toggle("invalid", Boolean(msg));
+      if (err) err.textContent = msg || "";
+    }
+
+    function getCart() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem("ecocycle_cart_items") || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    const cartItems = getCart();
+    const totalQty = cartItems.reduce((s, item) => s + Number(item.quantity || 1), 0);
+    cartCountEl.textContent = totalQty;
+
+    const summaryItemsEl = document.getElementById("summaryItems");
+    const summarySubtotalEl = document.getElementById("summarySubtotal");
+    const summaryShippingEl = document.getElementById("summaryShipping");
+    const summaryTotalEl = document.getElementById("summaryTotal");
+    const placeOrderBtn = document.getElementById("placeOrderBtn");
+
+    const subtotal = cartItems.reduce(
+      (sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 1),
+      0
+    );
+    const shipping = cartItems.length ? (subtotal >= 100 ? 0 : 8) : 0;
+    const grandTotal = subtotal + shipping;
+
+    if (!cartItems.length) {
+      summaryItemsEl.innerHTML = `<p style="font-size:0.86rem;color:#525c48;">No items in cart. <a href="shop.html" style="color:#1f330a;font-weight:700;">Go to Shop</a></p>`;
+      placeOrderBtn.disabled = true;
+    } else {
+      summaryItemsEl.innerHTML = cartItems.map((item) => {
+        const qty = Number(item.quantity || 1);
+        const lineTotal = Number(item.price || 0) * qty;
+        return `
+          <div class="summary-item-row">
+            <div>
+              <div class="summary-item-name">${escapeHtml(item.title)}</div>
+              <div class="summary-item-sub">Qty: ${qty} · RM${Number(item.price || 0).toFixed(2)}</div>
+            </div>
+            <div class="summary-item-price">RM${lineTotal.toFixed(2)}</div>
+          </div>
+        `;
+      }).join("");
+      placeOrderBtn.disabled = false;
+    }
+
+    summarySubtotalEl.textContent = `RM${subtotal.toFixed(2)}`;
+    summaryShippingEl.textContent = !cartItems.length ? "RM0.00" : (shipping === 0 ? "FREE" : `RM${shipping.toFixed(2)}`);
+    summaryTotalEl.textContent = `RM${grandTotal.toFixed(2)}`;
+
+    ["customerName", "customerPhone", "shippingAddress"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", () => setFieldError(id, ""));
+    });
+
+    const checkoutForm = document.getElementById("checkoutForm");
+    const checkoutLayout = document.getElementById("checkoutLayout");
+    const orderSuccessCard = document.getElementById("orderSuccessCard");
+
+    checkoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!cartItems.length) {
+        showToast("Your cart is empty.");
+        return;
+      }
+
+      const customerName = document.getElementById("customerName").value.trim();
+      const customerPhone = document.getElementById("customerPhone").value.trim();
+      const shippingAddress = document.getElementById("shippingAddress").value.trim();
+      const paymentMethodEl = document.querySelector('input[name="paymentMethod"]:checked');
+      const paymentMethod = paymentMethodEl ? paymentMethodEl.value : "FPX Online Banking";
+
+      let valid = true;
+      let firstInvalidId = null;
+
+      const fail = (id, msg) => {
+        setFieldError(id, msg);
+        if (valid) firstInvalidId = id;
+        valid = false;
+      };
+
+      ["customerName", "customerPhone", "shippingAddress"].forEach((id) => setFieldError(id, ""));
+
+      if (customerName.length < 2) fail("customerName", "Please enter your full name.");
+      if (customerPhone.length < 5) fail("customerPhone", "Please enter a valid phone number or email.");
+      if (shippingAddress.length < 8) fail("shippingAddress", "Please enter your complete shipping address.");
+
+      if (!valid && firstInvalidId) {
+        const target = document.getElementById(firstInvalidId);
+        if (target && target.focus) target.focus();
+        showToast("Please complete your delivery details.");
+        return;
+      }
+
+      const orderRecord = {
+        id: `ORD-${Date.now().toString().slice(-6)}`,
+        customerName,
+        customerPhone,
+        shippingAddress,
+        paymentMethod,
+        items: cartItems,
+        subtotal: Number(subtotal.toFixed(2)),
+        shipping: Number(shipping.toFixed(2)),
+        total: Number(grandTotal.toFixed(2)),
+        status: "Confirmed",
+        createdAt: new Date().toLocaleString("en-MY", { dateStyle: "medium", timeStyle: "short" })
+      };
+
+      try {
+        const orders = JSON.parse(localStorage.getItem("ecocycle_orders") || "[]");
+        const arr = Array.isArray(orders) ? orders : [];
+        arr.unshift(orderRecord);
+        localStorage.setItem("ecocycle_orders", JSON.stringify(arr));
+        localStorage.setItem("ecocycle_cart_items", "[]");
+        localStorage.setItem("ecocycle_cart_count", "0");
+      } catch (err) {}
+
+      cartCountEl.textContent = "0";
+
+      orderSuccessCard.innerHTML = `
+        <span class="success-badge">Order Confirmed</span>
+        <h2 class="success-title">Thank you, ${escapeHtml(orderRecord.customerName)}! Your order is placed.</h2>
+        <div class="success-box">
+          <p><strong>Order ID:</strong> ${escapeHtml(orderRecord.id)}</p>
+          <p><strong>Date:</strong> ${escapeHtml(orderRecord.createdAt)}</p>
+          <p><strong>Contact:</strong> ${escapeHtml(orderRecord.customerPhone)}</p>
+          <p><strong>Shipping Address:</strong> ${escapeHtml(orderRecord.shippingAddress)}</p>
+          <p><strong>Payment Method:</strong> ${escapeHtml(orderRecord.paymentMethod)}</p>
+          <p><strong>Total Paid:</strong> RM${orderRecord.total.toFixed(2)}</p>
+        </div>
+        <div class="success-actions">
+          <a href="shop.html" class="secondary-btn">Continue Shopping</a>
+          <a href="homepage.html" class="secondary-btn">Back to Home</a>
+        </div>
+      `;
+
+      checkoutLayout.style.display = "none";
+      orderSuccessCard.classList.add("active");
+      showToast("Order placed successfully!");
+    });
+
+    document.getElementById("prevPromo").addEventListener("click", () => {
+      promoIndex = (promoIndex - 1 + promos.length) % promos.length;
+      promoText.textContent = promos[promoIndex];
+    });
+
+    document.getElementById("nextPromo").addEventListener("click", () => {
+      promoIndex = (promoIndex + 1) % promos.length;
+      promoText.textContent = promos[promoIndex];
+    });
+
+    document.getElementById("cartBtn").addEventListener("click", () => {
+      window.location.href = "cart.html";
+    });
+
+    document.getElementById("searchInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const q = e.target.value.trim();
+        window.location.href = q ? `shop.html?search=${encodeURIComponent(q)}` : "shop.html";
+      }
+    });
+  </script>
+</body>
+</html>

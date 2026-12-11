@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoCycle Marketplace - Login & Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #1f330a;
+      --green-darker: #152406;
+      --green-card: #647352;
+      --green-accent: #8ba36e;
+      --green-soft: #eef3e8;
+      --text-dark: #141c0d;
+      --text-muted: #525c48;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      background-color: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ================= BAHAGIAN KIRI ================= */
+    .left-panel {
+      flex: 0 0 42%;
+      background-color: var(--white);
+      padding: 3.5rem 4.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .left-panel::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      left: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(100, 115, 82, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .left-panel::after {
+      content: "";
+      position: absolute;
+      bottom: -60px;
+      right: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(31, 51, 10, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-dark);
+      z-index: 1;
+    }
+
+    .logo-badge {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--green-dark), #355414);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(31, 51, 10, 0.18);
+      flex-shrink: 0;
+    }
+
+    .logo-badge svg {
+      width: 28px;
+      height: 28px;
+      fill: var(--white);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text .name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--green-dark);
+    }
+
+    .brand-text .sub {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .welcome-section {
+      max-width: 360px;
+      margin: auto 0;
+      z-index: 1;
+    }
+
+    .eco-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .welcome-section h1 {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #0f140a;
+      margin-bottom: 0.75rem;
+    }
+
+    .welcome-section p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 2.2rem;
+    }
+
+    .social-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      background-color: #e4e6e3;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .social-btn:hover {
+      background-color: #d8dcd6;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    .social-icon-box {
+      width: 48px;
+      height: 46px;
+      background-color: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .social-btn span {
+      flex: 1;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1e241b;
+      padding-right: 12px;
+    }
+
+    .divider-or {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin: 0.2rem 0;
+    }
+
+    .divider-or::before,
+    .divider-or::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: #e2e5df;
+    }
+
+    .left-footer {
+      font-size: 0.78rem;
+      color: #848f79;
+      z-index: 1;
+    }
+
+    /* ================= BAHAGIAN KANAN ================= */
+    .right-panel {
+      flex: 1;
+      background-color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .deco-ring-1 {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border: 1.5px solid rgba(139, 163, 110, 0.14);
+      border-radius: 50%;
+      top: -140px;
+      right: -120px;
+      pointer-events: none;
+    }
+
+    .deco-ring-2 {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border: 1.5px dashed rgba(139, 163, 110, 0.16);
+      border-radius: 50%;
+      bottom: -110px;
+      left: -90px;
+      pointer-events: none;
+    }
+
+    .deco-leaf {
+      position: absolute;
+      bottom: 28px;
+      right: 34px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 490px;
+      background-color: var(--green-card);
+      border-radius: 16px;
+      padding: 2.6rem 3rem;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      position: relative;
+      z-index: 2;
+    }
+
+    .login-card h2 {
+      text-align: center;
+      color: var(--white);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1.8rem;
+      letter-spacing: 0.01em;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      padding-left: 6px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.82rem 1.25rem;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-color: var(--white);
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .form-control::placeholder {
+      color: #8f9689;
+    }
+
+    .form-control:focus {
+      border-color: var(--green-dark);
+      box-shadow: 0 0 0 4px rgba(31, 51, 10, 0.22);
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 16px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #6c7564;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+    }
+
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0.7rem 0 1.6rem;
+      padding: 0 6px;
+      font-size: 0.82rem;
+      color: var(--white);
+    }
+
+    .remember-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .remember-label input[type="checkbox"] {
+      accent-color: var(--green-dark);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: var(--white);
+      text-decoration: none;
+      opacity: 0.9;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--green-dark);
+      color: var(--white);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 20px rgba(21, 36, 6, 0.35);
+    }
+
+    .btn-login:hover {
+      background-color: var(--green-darker);
+      transform: translateY(-2px);
+    }
+
+    .switch-text {
+      text-align: center;
+      margin-top: 1.25rem;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .switch-text button {
+      background: none;
+      border: none;
+      color: #101a05;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      margin-left: 4px;
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* ================= MODAL MAKLUMAT & TERUS KE HOMEPAGE ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 24, 6, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      background-color: var(--white);
+      color: var(--text-dark);
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+      border-top: 6px solid var(--green-dark);
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background-color: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-box h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 0.45rem;
+    }
+
+    .modal-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .info-summary {
+      background-color: var(--green-soft);
+      border: 1px solid #d5e0c8;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.86rem;
+      line-height: 1.7;
+    }
+
+    .info-summary div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .info-summary strong {
+      color: var(--green-dark);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 0.8rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--green-dark);
+      background-color: transparent;
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-primary-go {
+      flex: 1.4;
+      padding: 0.8rem;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--green-dark);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-primary-go:hover {
+      background-color: var(--green-darker);
+    }
+
+    @media (max-width: 920px) {
+      body {
+        flex-direction: column;
+      }
+      .left-panel {
+        flex: none;
+        padding: 2.5rem 2rem;
+      }
+      .welcome-section {
+        margin: 2.5rem 0 1.5rem;
+        max-width: 100%;
+      }
+      .right-panel {
+        padding: 3rem 1.5rem;
+      }
+      .login-card {
+        padding: 2.2rem 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANEL KIRI -->
+  <section class="left-panel">
+    <a href="#" class="brand-logo">
+      <div class="logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M21.82 15.42L19.32 19.75C18.83 20.61 17.92 21.06 17 21H15V23L12.5 18.5L15 14V16H17.82L15.6 12.15L19.93 9.65L21.73 12.77C22.25 13.54 22.32 14.57 21.82 15.42M9.21 3.06H14.21C15.19 3.06 16.04 3.63 16.45 4.45L17.45 6.19L19.18 5.19L16.54 9.6L11.39 9.69L13.12 8.69L11.71 6.24L9.5 10.09L5.16 7.59L6.96 4.47C7.37 3.64 8.22 3.06 9.21 3.06M5.05 19.76L2.55 15.43C2.06 14.58 2.13 13.56 2.64 12.79L3.64 11.06L1.91 10.06L7.05 10.14L9.69 14.56L7.96 13.56L6.55 16H11V21H7.4C6.4 21.06 5.5 20.61 5.05 19.76Z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="name">EcoCycle</span>
+        <span class="sub">Marketplace</span>
+      </div>
+    </a>
+
+    <div class="welcome-section">
+      <div class="eco-pill">
+        <span>🌱</span> Sustainable Community
+      </div>
+      <h1 id="heroTitle">Welcome Back!</h1>
+      <p id="heroDesc">"Log in to explore, shop and make a difference with EcoCycle Marketplace."</p>
+
+      <div class="social-buttons">
+        <button type="button" class="social-btn" onclick="openAccountModal('Google User', 'google.user@ecocycle.my', 'Google Sign-In')">
+          <div class="social-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+              <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/>
+              <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.1 7.4 24 12 24z"/>
+            </svg>
+          </div>
+          <span>Login with Google</span>
+        </button>
+
+        <div class="divider-or">or</div>
+
+        <button type="button" class="social-btn" onclick="switchToLogin(); document.getElementById('loginEmail').focus();">
+          <div class="social-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <path fill="#EA4335" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/>
+            </svg>
+          </div>
+          <span>Login with Email Address</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="left-footer">
+      &copy; 2026 EcoCycle Marketplace. Reuse. Reduce. Reimagine.
+    </div>
+  </section>
+
+  <!-- PANEL KANAN -->
+  <section class="right-panel">
+    <div class="deco-ring-1"></div>
+    <div class="deco-ring-2"></div>
+    <svg class="deco-leaf" width="140" height="140" viewBox="0 0 24 24" fill="#8ba36e">
+      <path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/>
+    </svg>
+
+    <div class="login-card">
+      <!-- BORANG LOG IN -->
+      <div id="loginView">
+        <h2>Please Enter Your Login Details</h2>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <div class="input-wrapper">
+              <input
+                type="email"
+                id="loginEmail"
+                class="form-control"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="loginPassword"
+                class="form-control"
+                placeholder="Enter your password"
+                required
+              />
+              <button type="button" class="toggle-password" onclick="togglePass('loginPassword')" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-label">
+              <input type="checkbox" id="remember" />
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="forgot-link" onclick="alert('Reset password link sent!')">Forget Password?</a>
+          </div>
+
+          <button type="submit" class="btn-login">Log In</button>
+
+          <p class="switch-text">
+            Don't have an account?
+            <button type="button" id="openSignupBtn">Sign Up</button>
+          </p>
+        </form>
+      </div>
+
+      <!-- BORANG SIGN UP -->
+      <div id="signupView" class="hidden">
+        <h2>Create Your EcoCycle Account</h2>
+
+        <form id="signupForm">
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="signupName"
+                class="form-control"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <div class="input-wrapper">
+              <input
+                type="email"
+                id="signupEmail"
+                class="form-control"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="signupPassword"
+                class="form-control"
+                placeholder="Create a password"
+                required
+              />
+              <button type="button" class="toggle-password" onclick="togglePass('signupPassword')" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-login">Sign Up &amp; Continue</button>
+
+          <p class="switch-text">
+            Already have an account?
+            <button type="button" id="backToLoginBtn">Log In</button>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL MAKLUMAT AKAUN SELEPAS SIGN UP / LOGIN -->
+  <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <span class="modal-badge" id="modalBadge">Account Ready</span>
+      <h3 id="modalTitle">Welcome to EcoCycle!</h3>
+      <p id="modalSubtitle">Your account details are confirmed. Continue straight to the homepage.</p>
+
+      <div class="info-summary">
+        <div><span>Name:</span> <strong id="infoName">-</strong></div>
+        <div><span>Email:</span> <strong id="infoEmail">-</strong></div>
+        <div><span>Status:</span> <strong id="infoStatus">Verified Member</strong></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="closeModalBtn">Edit</button>
+        <button type="button" class="btn-primary-go" id="goHomepageBtn">Go to Homepage →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REMEMBER_KEY = "ecocycle_remember_login";
+    const USER_KEY = "ecocycle_user";
+
+    const loginView = document.getElementById("loginView");
+    const signupView = document.getElementById("signupView");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroDesc = document.getElementById("heroDesc");
+    const accountModal = document.getElementById("accountModal");
+    const loginEmailInput = document.getElementById("loginEmail");
+    const rememberCheckbox = document.getElementById("remember");
+
+    function switchToSignup() {
+      loginView.classList.add("hidden");
+      signupView.classList.remove("hidden");
+      heroTitle.textContent = "Join EcoCycle!";
+      heroDesc.textContent = "Create an account to buy pre-loved items, sell goods, and cut carbon waste.";
+      document.getElementById("signupName").focus();
+    }
+
+    function switchToLogin() {
+      signupView.classList.add("hidden");
+      loginView.classList.remove("hidden");
+      heroTitle.textContent = "Welcome Back!";
+      heroDesc.textContent = "\"Log in to explore, shop and make a difference with EcoCycle Marketplace.\"";
+    }
+
+    function togglePass(inputId) {
+      const el = document.getElementById(inputId);
+      el.type = el.type === "password" ? "text" : "password";
+    }
+
+    function openAccountModal(name, email, badgeText) {
+      document.getElementById("modalBadge").textContent = badgeText;
+      document.getElementById("infoName").textContent = name;
+      document.getElementById("infoEmail").textContent = email;
+      document.getElementById("infoStatus").textContent = "Active & Ready";
+      accountModal.classList.add("show");
+    }
+
+    function syncRememberMe(email) {
+      if (rememberCheckbox && rememberCheckbox.checked) {
+        localStorage.setItem(
+          REMEMBER_KEY,
+          JSON.stringify({ remember: true, email })
+        );
+      } else {
+        localStorage.removeItem(REMEMBER_KEY);
+      }
+    }
+
+    // Muat semula e-mel jika Remember Me pernah ditanda sebelum ini
+    window.addEventListener("DOMContentLoaded", () => {
+      const saved = localStorage.getItem(REMEMBER_KEY);
+      if (!saved) return;
+
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed.remember && parsed.email) {
+          loginEmailInput.value = parsed.email;
+          rememberCheckbox.checked = true;
+        }
+      } catch (err) {
+        localStorage.removeItem(REMEMBER_KEY);
+      }
+    });
+
+    // Padam simpanan segera jika pengguna menyahtanda Remember me
+    rememberCheckbox.addEventListener("change", () => {
+      if (!rememberCheckbox.checked) {
+        localStorage.removeItem(REMEMBER_KEY);
+      }
+    });
+
+    document.getElementById("openSignupBtn").addEventListener("click", switchToSignup);
+    document.getElementById("backToLoginBtn").addEventListener("click", switchToLogin);
+
+    document.getElementById("signupForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      localStorage.setItem(USER_KEY, JSON.stringify({ name, email }));
+      openAccountModal(name, email, "Sign Up Successful");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = loginEmailInput.value.trim();
+      const existingUser = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+      const name = existingUser && existingUser.email === email && existingUser.name
+        ? existingUser.name
+        : email.split("@")[0];
+
+      syncRememberMe(email);
+      localStorage.setItem(USER_KEY, JSON.stringify({ name, email }));
+      openAccountModal(name, email, "Login Successful");
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      accountModal.classList.remove("show");
+    });
+
+    // Terus ke homepage.html
+    document.getElementById("goHomepageBtn").addEventListener("click", () => {
+      window.location.href = "homepage.html";
+    });
+  </script>
+</body>
+</html>

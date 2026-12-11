@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoCycle Marketplace - Homepage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #1f330a;
+      --green-darker: #142206;
+      --green-card: #647352;
+      --green-accent: #8ba36e;
+      --green-soft: #eef3e8;
+      --surface-gray: #e4e6e3;
+      --surface-hover: #d8dcd6;
+      --text-dark: #141c0d;
+      --text-muted: #525c48;
+      --white: #ffffff;
+      --border-light: #e2e5df;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Announcement Bar */
+    .announcement-bar {
+      background-color: var(--green-dark);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 2rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .announcement-arrow {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0 6px;
+      opacity: 0.85;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .announcement-arrow:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .announcement-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    /* Header / Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1.1rem 3rem;
+      border-bottom: 1px solid var(--border-light);
+      background-color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+      flex-shrink: 0;
+    }
+
+    .logo-badge {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, var(--green-dark), #355414);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(31, 51, 10, 0.16);
+    }
+
+    .logo-badge svg {
+      width: 26px;
+      height: 26px;
+      fill: var(--white);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text .name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .brand-text .sub {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .nav-links a.active {
+      background-color: var(--green-dark);
+      color: var(--white);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--surface-gray);
+      border-radius: 999px;
+      padding: 0.55rem 1.1rem;
+      width: 240px;
+      border: 1.5px solid transparent;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .search-box:focus-within {
+      background-color: var(--white);
+      border-color: var(--green-dark);
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.86rem;
+      color: var(--text-dark);
+      width: 100%;
+    }
+
+    .icon-btn {
+      position: relative;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 50%;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background-color: var(--green-dark);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 2rem 3rem;
+      flex: 1;
+    }
+
+    /* Hero Carousel Banner */
+    .hero-carousel {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      min-height: 280px;
+      box-shadow: 0 16px 36px rgba(31, 51, 10, 0.16);
+    }
+
+    .hero-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+    }
+
+    .hero-slide {
+      position: relative;
+      min-width: 100%;
+      background: linear-gradient(120deg, var(--green-dark) 0%, #2d4710 55%, var(--green-card) 100%);
+      padding: 2.6rem 3rem;
+      color: var(--white);
+      overflow: hidden;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-slide.slide-2 {
+      background: linear-gradient(120deg, #162607 0%, #375716 55%, #75875f 100%);
+    }
+
+    .hero-slide.slide-3 {
+      background: linear-gradient(120deg, #1f330a 0%, #466127 55%, #8ba36e 100%);
+    }
+
+    .hero-deco-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    .hero-deco-circle.c1 {
+      width: 340px;
+      height: 340px;
+      right: -80px;
+      top: -90px;
+    }
+
+    .hero-deco-circle.c2 {
+      width: 220px;
+      height: 220px;
+      right: 120px;
+      bottom: -85px;
+      border-style: dashed;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+    }
+
+    .promo-tag {
+      display: inline-block;
+      background-color: var(--white);
+      color: var(--green-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-content h1 {
+      font-size: 2.15rem;
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-content p {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 1.5rem;
+    }
+
+    .shop-now-frame {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 5px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(139, 163, 110, 0.75), rgba(255, 255, 255, 0.25));
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .shop-now-frame::before {
+      content: "✦";
+      position: absolute;
+      top: -10px;
+      right: -6px;
+      font-size: 0.9rem;
+      color: #dce8cb;
+    }
+
+    .shop-now-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--green-darker);
+      color: var(--white);
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.72rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .shop-now-btn:hover {
+      background-color: var(--white);
+      color: var(--green-dark);
+      transform: translateX(2px);
+    }
+
+    .shop-now-btn svg {
+      transition: transform 0.22s ease;
+    }
+
+    .shop-now-btn:hover svg {
+      transform: translateX(4px);
+    }
+
+    .slide-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background-color: rgba(20, 34, 6, 0.65);
+      color: var(--white);
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .slide-nav-btn:hover {
+      background-color: var(--white);
+      color: var(--green-dark);
+    }
+
+    .slide-prev { left: 14px; }
+    .slide-next { right: 14px; }
+
+    .hero-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 7px;
+      z-index: 4;
+    }
+
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.45);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .hero-dot.active {
+      width: 24px;
+      background-color: var(--white);
+    }
+
+    .assistant-btn {
+      position: relative;
+      z-index: 2;
+      align-self: flex-end;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(20, 34, 6, 0.82);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.68rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .assistant-btn:hover {
+      background-color: var(--white);
+      color: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    /* 6 Category Cards -> Link terus ke shop.html */
+    .categories-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+      margin: 1.6rem 0 2.4rem;
+    }
+
+    .category-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--surface-gray);
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .category-card:hover {
+      background-color: var(--green-dark);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(31, 51, 10, 0.18);
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .see-all-link {
+      text-decoration: none;
+      color: var(--green-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .see-all-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Product Grid (4x2) */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.4rem;
+    }
+
+    .product-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(31, 51, 10, 0.1);
+    }
+
+    .product-thumb {
+      height: 185px;
+      background-color: var(--green-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid var(--border-light);
+      overflow: hidden;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-thumb img {
+      transform: scale(1.05);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background-color: var(--green-dark);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .product-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    .product-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .product-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .product-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .product-price {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .product-bottom-row {
+      margin-top: auto;
+      padding-top: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .co2-saved {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--green-card);
+    }
+
+    .add-cart-btn {
+      background-color: var(--green-dark);
+      color: var(--white);
+      border: none;
+      border-radius: 7px;
+      padding: 0.42rem 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .add-cart-btn:hover {
+      background-color: var(--green-card);
+    }
+
+    /* EcoCycle Assistant Drawer */
+    .assistant-drawer {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 370px;
+      max-width: calc(100vw - 24px);
+      background-color: var(--white);
+      border: 2px solid var(--green-dark);
+      border-radius: 18px;
+      box-shadow: 0 24px 54px rgba(20, 34, 6, 0.32);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 120;
+    }
+
+    .assistant-drawer.open {
+      display: flex;
+    }
+
+    .assistant-header {
+      background: linear-gradient(120deg, var(--green-dark), #355414);
+      color: var(--white);
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .assistant-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .assistant-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--green-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .assistant-header h3 { font-size: 0.92rem; font-weight: 800; }
+    .assistant-header p { font-size: 0.72rem; color: #dce8cb; }
+
+    .assistant-close {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.25rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+    }
+
+    .assistant-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0.65rem 0.9rem;
+      background-color: var(--green-soft);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .quick-chip {
+      background-color: var(--white);
+      color: var(--green-dark);
+      border: 1px solid var(--green-card);
+      border-radius: 999px;
+      padding: 0.3rem 0.68rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .quick-chip:hover {
+      background-color: var(--green-dark);
+      color: var(--white);
+    }
+
+    .assistant-messages {
+      padding: 0.9rem;
+      height: 270px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      background-color: #fafbf9;
+    }
+
+    .chat-msg {
+      max-width: 86%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .chat-msg.bot {
+      align-self: flex-start;
+      background-color: var(--green-soft);
+      color: var(--text-dark);
+      border: 1px solid #d5e0c8;
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+      background-color: var(--green-dark);
+      color: var(--white);
+    }
+
+    .chat-picks {
+      margin-top: 0.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .chat-pick-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background-color: var(--white);
+      border: 1px solid #cdd8c0;
+      border-radius: 8px;
+      padding: 0.45rem 0.6rem;
+      font-size: 0.76rem;
+    }
+
+    .chat-pick-btn {
+      background-color: var(--green-dark);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .assistant-form {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 0.8rem;
+      border-top: 1px solid var(--border-light);
+      background-color: var(--white);
+    }
+
+    .assistant-form input {
+      flex: 1;
+      border: 1.5px solid #cbd3c3;
+      border-radius: 999px;
+      padding: 0.52rem 0.9rem;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .assistant-send {
+      background-color: var(--green-dark);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 0.52rem 0.95rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--surface-gray);
+      border-top: 1px solid var(--border-light);
+      padding: 1.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-divider {
+      width: 1px;
+      height: 28px;
+      background-color: #b7bdb2;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--green-dark);
+      text-decoration: underline;
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .social-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--green-dark);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .social-circle:hover {
+      background-color: var(--green-card);
+      transform: translateY(-2px);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background-color: var(--green-dark);
+      color: var(--white);
+      padding: 0.8rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .categories-row { grid-template-columns: repeat(3, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .navbar { flex-wrap: wrap; padding: 1rem 1.5rem; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-slide {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding: 2rem 2.8rem;
+      }
+      .categories-row { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: 1fr; }
+      .search-box { width: 100%; }
+      .footer-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <button class="announcement-arrow" id="prevPromo" aria-label="Previous announcement">&lt;</button>
+    <div class="announcement-text" id="promoText">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/>
+      </svg>
+      <span>Free shipping for orders above RM100!</span>
+    </div>
+    <button class="announcement-arrow" id="nextPromo" aria-label="Next announcement">&gt;</button>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="homepage.html" class="brand-logo">
+      <div class="logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M21.82 15.42L19.32 19.75C18.83 20.61 17.92 21.06 17 21H15V23L12.5 18.5L15 14V16H17.82L15.6 12.15L19.93 9.65L21.73 12.77C22.25 13.54 22.32 14.57 21.82 15.42M9.21 3.06H14.21C15.19 3.06 16.04 3.63 16.45 4.45L17.45 6.19L19.18 5.19L16.54 9.6L11.39 9.69L13.12 8.69L11.71 6.24L9.5 10.09L5.16 7.59L6.96 4.47C7.37 3.64 8.22 3.06 9.21 3.06M5.05 19.76L2.55 15.43C2.06 14.58 2.13 13.56 2.64 12.79L3.64 11.06L1.91 10.06L7.05 10.14L9.69 14.56L7.96 13.56L6.55 16H11V21H7.4C6.4 21.06 5.5 20.61 5.05 19.76Z"/> 
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="name">EcoCycle</span>
+        <span class="sub">Marketplace</span>
+      </div>
+    </a>
+
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-links">
+        <li><a href="homepage.html" class="active">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="#sell" onclick="showToast('Navigated to Sell')">Sell</a></li>
+        <li><a href="#donate" onclick="showToast('Navigated to Donate')">Donate</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search products..." aria-label="Search products" />
+      </div>
+
+      <button class="icon-btn" id="profileBtn" aria-label="Account Profile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="cartBtn" aria-label="Shopping Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container" id="homepage">
+    <!-- Sliding Hero Carousel -->
+    <section class="hero-carousel" id="heroCarousel" aria-label="Homepage Promotions Carousel">
+      <div class="hero-track" id="heroTrack">
+        <!-- Slide 1 -->
+        <div class="hero-slide">
+          <div class="hero-deco-circle c1"></div>
+          <div class="hero-deco-circle c2"></div>
+
+          <div class="hero-content">
+            <span class="promo-tag">SPECIAL PROMOTION</span>
+            <h1>Give Pre-loved Items<br>a New Life</h1>
+            <p>Shop sustainably. Reduce waste. Save the planet.</p>
+
+            <div class="shop-now-frame">
+              <a href="shop.html" class="shop-now-btn">
+                <span>Shop Now</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <button type="button" class="assistant-btn" onclick="toggleAssistant(true)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0-6 6v4l-2 2v1h16v-1l-2-2V9a6 6 0 0 0-6-6z"></path>
+              <path d="M10 19a2 2 0 0 0 4 0"></path>
+            </svg>
+            <span>Ask EcoCycle Assistant</span>
+          </button>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide slide-2">
+          <div class="hero-deco-circle c1"></div>
+          <div class="hero-deco-circle c2"></div>
+
+          <div class="hero-content">
+            <span class="promo-tag">ECO DEAL OF THE WEEK</span>
+            <h1>Quality Second-hand<br>Tech &amp; Study Gear</h1>
+            <p>Tested pre-loved electronics and books at budget-friendly prices.</p>
+
+            <div class="shop-now-frame">
+              <a href="shop.html?category=Electronics" class="shop-now-btn">
+                <span>Shop Now</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <button type="button" class="assistant-btn" onclick="toggleAssistant(true)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0-6 6v4l-2 2v1h16v-1l-2-2V9a6 6 0 0 0-6-6z"></path>
+              <path d="M10 19a2 2 0 0 0 4 0"></path>
+            </svg>
+            <span>Ask EcoCycle Assistant</span>
+          </button>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide slide-3">
+          <div class="hero-deco-circle c1"></div>
+          <div class="hero-deco-circle c2"></div>
+
+          <div class="hero-content">
+            <span class="promo-tag">ZERO WASTE LIVING</span>
+            <h1>Refresh Your Room<br>Without Extra Cost</h1>
+            <p>Pre-loved furniture, lamps, and tote bags with real CO₂ savings.</p>
+
+            <div class="shop-now-frame">
+              <a href="shop.html?category=Furniture" class="shop-now-btn">
+                <span>Shop Now</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <button type="button" class="assistant-btn" onclick="toggleAssistant(true)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0-6 6v4l-2 2v1h16v-1l-2-2V9a6 6 0 0 0-6-6z"></path>
+              <path d="M10 19a2 2 0 0 0 4 0"></path>
+            </svg>
+            <span>Ask EcoCycle Assistant</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="slide-nav-btn slide-prev" id="slidePrev" aria-label="Previous banner slide">&#8249;</button>
+      <button type="button" class="slide-nav-btn slide-next" id="slideNext" aria-label="Next banner slide">&#8250;</button>
+
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="Banner slide selector">
+        <button type="button" class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+        <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+        <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+      </div>
+    </section>
+
+    <!-- 6 Categories -> Terus buka shop.html mengikut kategori -->
+    <section class="categories-row" aria-label="Product Categories">
+      <a href="shop.html?category=Clothing" class="category-card">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>Clothing</span>
+      </a>
+
+      <a href="shop.html?category=Electronics" class="category-card">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+          <line x1="8" y1="7" x2="16" y2="7"></line>
+        </svg>
+        <span>Electronics</span>
+      </a>
+
+      <a href="shop.html?category=Books" class="category-card">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Books</span>
+      </a>
+
+      <a href="shop.html?category=Accessories" class="category-card">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>Accessories</span>
+      </a>
+
+      <a href="shop.html?category=Furniture" class="category-card">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"></path>
+          <path d="M2 11a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5z"></path>
+          <path d="M4 18v2"></path>
+          <path d="M20 18v2"></path>
+        </svg>
+        <span>Furniture</span>
+      </a>
+
+      <a href="shop.html?category=Others" class="category-card">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="8.5" cy="12" r="1" fill="currentColor"></circle>
+          <circle cx="12" cy="12" r="1" fill="currentColor"></circle>
+          <circle cx="15.5" cy="12" r="1" fill="currentColor"></circle>
+        </svg>
+        <span>Others</span>
+      </a>
+    </section>
+
+    <!-- Recommend for You -->
+    <section id="recommendedSection">
+      <div class="section-header">
+        <h2>Recommend for You</h2>
+        <a href="shop.html?all=1" class="see-all-link">
+          <span>See all</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+  </main>
+
+  <!-- ECOCYCLE ASSISTANT CHAT DRAWER -->
+  <aside class="assistant-drawer" id="assistantDrawer" aria-label="EcoCycle Assistant Chat">
+    <div class="assistant-header">
+      <div class="assistant-title-wrap">
+        <div class="assistant-avatar" aria-hidden="true">🌱</div>
+        <div>
+          <h3>EcoCycle Assistant</h3>
+          <p>Smart Eco &amp; Budget Finder</p>
+        </div>
+      </div>
+      <button type="button" class="assistant-close" id="closeAssistant" aria-label="Close EcoCycle Assistant">&times;</button>
+    </div>
+
+    <div class="assistant-prompts">
+      <button type="button" class="quick-chip" data-prompt="Under RM30">Under RM30</button>
+      <button type="button" class="quick-chip" data-prompt="Highest CO2 saved">Highest CO₂</button>
+      <button type="button" class="quick-chip" data-prompt="Study & room items">Study &amp; Room</button>
+      <button type="button" class="quick-chip" data-prompt="Free shipping info">Free Shipping</button>
+    </div>
+
+    <div class="assistant-messages" id="assistantMessages"></div>
+
+    <form class="assistant-form" id="assistantForm">
+      <input type="text" id="assistantInput" placeholder="Ask about items, price, or CO₂..." required />
+      <button type="submit" class="assistant-send">Send</button>
+    </form>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a href="homepage.html" class="brand-logo">
+      <div class="logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M21.82 15.42L19.32 19.75C18.83 20.61 17.92 21.06 17 21H15V23L12.5 18.5L15 14V16H17.82L15.6 12.15L19.93 9.65L21.73 12.77C22.25 13.54 22.32 14.57 21.82 15.42M9.21 3.06H14.21C15.19 3.06 16.04 3.63 16.45 4.45L17.45 6.19L19.18 5.19L16.54 9.6L11.39 9.69L13.12 8.69L11.71 6.24L9.5 10.09L5.16 7.59L6.96 4.47C7.37 3.64 8.22 3.06 9.21 3.06M5.05 19.76L2.55 15.43C2.06 14.58 2.13 13.56 2.64 12.79L3.64 11.06L1.91 10.06L7.05 10.14L9.69 14.56L7.96 13.56L6.55 16H11V21H7.4C6.4 21.06 5.5 20.61 5.05 19.76Z"/> 
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="name">EcoCycle</span>
+        <span class="sub">Marketplace</span>
+      </div>
+    </a>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-links">
+      <a href="#about" onclick="showToast('About EcoCycle Marketplace')">About Us</a>
+      <a href="#contact" onclick="showToast('Contact Support')">Contact</a>
+      <a href="#faq" onclick="showToast('Frequently Asked Questions')">FAQ</a>
+      <a href="#privacy" onclick="showToast('Privacy Policy')">Privacy Policy</a>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="social-links">
+      <a href="#instagram" class="social-circle" aria-label="Instagram" onclick="showToast('Opening Instagram')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+
+      <a href="#tiktok" class="social-circle" aria-label="TikTok" onclick="showToast('Opening TikTok')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+        </svg>
+      </a>
+
+      <a href="#youtube" class="social-circle" aria-label="YouTube" onclick="showToast('Opening YouTube')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/>
+        </svg>
+      </a>
+
+      <a href="#facebook" class="social-circle" aria-label="Facebook" onclick="showToast('Opening Facebook')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        title: "Vintage Oversized Tee",
+        price: "RM25.00",
+        numericPrice: 25,
+        category: "Clothing",
+        rating: "4.8",
+        reviews: 124,
+        co2: "1.2 kg",
+        co2Num: 1.2,
+        img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
+        fallback: "👕"
+      },
+      {
+        id: 2,
+        title: "Casual Hoodie",
+        price: "RM28.00",
+        numericPrice: 28,
+        category: "Clothing",
+        rating: "4.4",
+        reviews: 19,
+        co2: "2.8 kg",
+        co2Num: 2.8,
+        img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80",
+        fallback: "🧥"
+      },
+      {
+        id: 3,
+        title: "Second-hand Tablet",
+        price: "RM180.00",
+        numericPrice: 180,
+        category: "Electronics",
+        rating: "4.4",
+        reviews: 17,
+        co2: "25 kg",
+        co2Num: 25,
+        img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=600&q=80",
+        fallback: "📱"
+      },
+      {
+        id: 4,
+        title: "Atomic Habits",
+        price: "RM25.00",
+        numericPrice: 25,
+        category: "Books",
+        rating: "4.9",
+        reviews: 85,
+        co2: "1.2 kg",
+        co2Num: 1.2,
+        img: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80",
+        fallback: "📘"
+      },
+      {
+        id: 5,
+        title: "USB Desk Lamp",
+        price: "RM20.00",
+        numericPrice: 20,
+        category: "Electronics",
+        rating: "4.4",
+        reviews: 20,
+        co2: "2.8 kg",
+        co2Num: 2.8,
+        img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80",
+        fallback: "💡"
+      },
+      {
+        id: 6,
+        title: "Canvas Tote Bag",
+        price: "RM12.00",
+        numericPrice: 12,
+        category: "Accessories",
+        rating: "4.8",
+        reviews: 45,
+        co2: "1.5 kg",
+        co2Num: 1.5,
+        img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80",
+        fallback: "👜"
+      },
+      {
+        id: 7,
+        title: "Office Chair",
+        price: "RM90.00",
+        numericPrice: 90,
+        category: "Furniture",
+        rating: "4.5",
+        reviews: 31,
+        co2: "19 kg",
+        co2Num: 19,
+        img: "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=600&q=80",
+        fallback: "🪑"
+      },
+      {
+        id: 8,
+        title: "Storage Cabinet",
+        price: "RM100.00",
+        numericPrice: 100,
+        category: "Furniture",
+        rating: "4.8",
+        reviews: 25,
+        co2: "16 kg",
+        co2Num: 16,
+        img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=600&q=80",
+        fallback: "🗄️"
+      }
+    ];
+
+    const promos = [
+      "Free shipping for orders above RM100!",
+      "Save up to 50% on verified pre-loved essentials!",
+      "Every purchase helps reduce landfill waste."
+    ];
+
+    let promoIndex = 0;
+    let cartCount = Number(localStorage.getItem("ecocycle_cart_count") || 0);
+    let currentSlide = 0;
+    const totalSlides = 3;
+
+    const promoText = document.getElementById("promoText").querySelector("span");
+    const productsGrid = document.getElementById("productsGrid");
+    const cartCountEl = document.getElementById("cartCount");
+    const searchInput = document.getElementById("searchInput");
+    const toastEl = document.getElementById("toast");
+    const heroTrack = document.getElementById("heroTrack");
+    const heroDots = document.querySelectorAll(".hero-dot");
+    const heroCarousel = document.getElementById("heroCarousel");
+
+    const assistantDrawer = document.getElementById("assistantDrawer");
+    const assistantMessages = document.getElementById("assistantMessages");
+    const assistantForm = document.getElementById("assistantForm");
+    const assistantInput = document.getElementById("assistantInput");
+
+    cartCountEl.textContent = cartCount;
+
+    function goToSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      heroTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      heroDots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentSlide);
+      });
+    }
+
+    let autoSlideTimer = setInterval(() => goToSlide(currentSlide + 1), 5000);
+
+    function resetAutoSlide() {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = setInterval(() => goToSlide(currentSlide + 1), 5000);
+    }
+
+    heroCarousel.addEventListener("mouseenter", () => clearInterval(autoSlideTimer));
+    heroCarousel.addEventListener("mouseleave", resetAutoSlide);
+
+    document.getElementById("slidePrev").addEventListener("click", () => {
+      goToSlide(currentSlide - 1);
+      resetAutoSlide();
+    });
+
+    document.getElementById("slideNext").addEventListener("click", () => {
+      goToSlide(currentSlide + 1);
+      resetAutoSlide();
+    });
+
+    heroDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        goToSlide(Number(dot.dataset.slide));
+        resetAutoSlide();
+      });
+    });
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    function renderProducts() {
+      const query = searchInput.value.trim().toLowerCase();
+      const list = products.filter((item) => {
+        return !query || item.title.toLowerCase().includes(query) || item.category.toLowerCase().includes(query);
+      });
+
+      if (!list.length) {
+        productsGrid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--text-muted);">No matching products found. <a href="shop.html?search=${encodeURIComponent(query)}">Search in Shop →</a></p>`;
+        return;
+      }
+
+      productsGrid.innerHTML = list.map((item) => `
+        <article class="product-card">
+          <div class="product-thumb">
+            <span class="product-tag">${item.category}</span>
+            <img
+              src="${item.img}"
+              alt="${item.title}"
+              loading="lazy"
+              onerror="this.outerHTML='<span style=&quot;font-size:3rem;&quot; aria-hidden=&quot;true&quot;>${item.fallback}</span>'"
+            />
+          </div>
+          <div class="product-body">
+            <div class="product-top-meta">
+              <h3 class="product-title">${item.title}</h3>
+              <span class="product-rating">★ ${item.rating} (${item.reviews} reviews)</span>
+            </div>
+            <div class="product-price">${item.price}</div>
+            <div class="product-bottom-row">
+              <span class="co2-saved">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+                </svg>
+                CO₂ Saved: ${item.co2}
+              </span>
+              <button type="button" class="add-cart-btn" onclick="addToCart('${item.title.replace(/'/g, "\\'")}')">
+                <span>Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(title) {
+      cartCount += 1;
+      localStorage.setItem("ecocycle_cart_count", String(cartCount));
+      cartCountEl.textContent = cartCount;
+      showToast(`Added "${title}" to cart`);
+    }
+
+    function toggleAssistant(forceOpen) {
+      if (typeof forceOpen === "boolean") {
+        assistantDrawer.classList.toggle("open", forceOpen);
+      } else {
+        assistantDrawer.classList.toggle("open");
+      }
+      if (assistantDrawer.classList.contains("open") && assistantMessages.children.length === 0) {
+        appendBotMessage(
+          "Hi! I'm EcoCycle Assistant. Ask me for items under a budget, highest CO₂ savings, or study/room gear!",
+          products.slice(0, 2)
+        );
+      }
+    }
+
+    function appendUserMessage(text) {
+      const div = document.createElement("div");
+      div.className = "chat-msg user";
+      div.textContent = text;
+      assistantMessages.appendChild(div);
+      assistantMessages.scrollTop = assistantMessages.scrollHeight;
+    }
+
+    function appendBotMessage(text, picks = []) {
+      const div = document.createElement("div");
+      div.className = "chat-msg bot";
+      div.innerHTML = `<div>${text}</div>`;
+
+      if (picks.length) {
+        const picksWrap = document.createElement("div");
+        picksWrap.className = "chat-picks";
+        picks.forEach((p) => {
+          const row = document.createElement("div");
+          row.className = "chat-pick-item";
+          row.innerHTML = `
+            <span><strong>${p.title}</strong> (${p.price} • ${p.co2})</span>
+            <button type="button" class="chat-pick-btn" onclick="addToCart('${p.title.replace(/'/g, "\\'")}')">+ Cart</button>
+          `;
+          picksWrap.appendChild(row);
+        });
+        div.appendChild(picksWrap);
+      }
+
+      assistantMessages.appendChild(div);
+      assistantMessages.scrollTop = assistantMessages.scrollHeight;
+    }
+
+    function replyAssistant(promptText) {
+      const q = promptText.toLowerCase();
+      let reply = "Here are top pre-loved items you can grab today:";
+      let picks = [];
+
+      if (q.includes("30") || q.includes("budget") || q.includes("under")) {
+        picks = products.filter((p) => p.numericPrice <= 30);
+        reply = "Found items under RM30 that are friendly on your wallet and the planet:";
+      } else if (q.includes("co2") || q.includes("carbon") || q.includes("planet") || q.includes("save")) {
+        picks = [...products].sort((a, b) => b.co2Num - a.co2Num).slice(0, 3);
+        reply = "These items save the most CO₂ emissions when reused:";
+      } else if (q.includes("study") || q.includes("room") || q.includes("desk") || q.includes("chair")) {
+        picks = products.filter((p) => ["Books", "Electronics", "Furniture"].includes(p.category)).slice(0, 3);
+        reply = "Great picks for your study table and room setup:";
+      } else if (q.includes("ship") || q.includes("delivery") || q.includes("rm100")) {
+        picks = products.filter((p) => p.numericPrice >= 90);
+        reply = "Orders above RM100 get free shipping! Check these bigger picks:";
+      } else {
+        picks = products.filter((p) => p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+        if (!picks.length) {
+          picks = [products[3], products[5], products[4]];
+          reply = `I didn't find an exact match for "${promptText}", but here are popular eco picks:`;
+        } else {
+          reply = `Here's what matched "${promptText}":`;
+        }
+      }
+
+      appendBotMessage(reply, picks);
+    }
+
+    document.getElementById("closeAssistant").addEventListener("click", () => toggleAssistant(false));
+
+    document.querySelectorAll(".quick-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const prompt = chip.dataset.prompt;
+        appendUserMessage(prompt);
+        replyAssistant(prompt);
+      });
+    });
+
+    assistantForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = assistantInput.value.trim();
+      if (!text) return;
+      appendUserMessage(text);
+      replyAssistant(text);
+      assistantInput.value = "";
+    });
+
+    document.getElementById("profileBtn").addEventListener("click", () => {
+      const saved = localStorage.getItem("ecocycle_user");
+      if (saved) {
+        const user = JSON.parse(saved);
+        showToast(`Signed in as ${user.name} (${user.email})`);
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+
+    document.getElementById("prevPromo").addEventListener("click", () => {
+      promoIndex = (promoIndex - 1 + promos.length) % promos.length;
+      promoText.textContent = promos[promoIndex];
+      goToSlide(currentSlide - 1);
+      resetAutoSlide();
+    });
+
+    document.getElementById("nextPromo").addEventListener("click", () => {
+      promoIndex = (promoIndex + 1) % promos.length;
+      promoText.textContent = promos[promoIndex];
+      goToSlide(currentSlide + 1);
+      resetAutoSlide();
+    });
+
+    document.getElementById("cartBtn").addEventListener("click", () => {
+      showToast(`Cart currently has ${cartCount} item(s)`);
+    });
+
+    searchInput.addEventListener("input", renderProducts);
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && searchInput.value.trim()) {
+        window.location.href = `shop.html?search=${encodeURIComponent(searchInput.value.trim())}`;
+      }
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
